@@ -1,12 +1,18 @@
-# Kiddial — landing
+# Kiddial — landing (kiddial.com)
 
-Sito statico, una pagina in italiano (`index.html`) e una in inglese (`en/index.html`). Nessun JavaScript, nessun font o script di terzi, nessun cookie: non serve un banner di consenso.
+Sito statico: `index.html` (italiano), `en/index.html` (inglese), `style.css`, `assets/`, `robots.txt`, `sitemap.xml`. Nessun JavaScript, nessun font o script di terzi, nessun cookie: non serve un banner di consenso.
 
 - I testi stanno in `genera.py`; dopo una modifica: `python3 genera.py`. Non modificare a mano gli HTML.
 - I testi devono restare coerenti con la scheda Play e con la tabella dei fatti nel repo dell'app (`docs/store/`, `docs/brand/BRAND.md`).
+- Pagine legali (privacy, termini, eliminazione account) e contatto: stanno su `https://api.kiddial.com/` e `info@kiddial.com`; qui ci sono solo i link.
 - La misura passa solo dai parametri `referrer=utm_…` nei link al Play Store, uno per posizione della CTA (`hero`, `steps`, `price`, `footer`, `sticky`).
 
-## Da fare prima di pubblicare
-- `PACKAGE` in `genera.py`: applicationId definitivo (oggi `app.kiddial`, l'app non è ancora sul Play Store: il link non porta a nulla).
-- Link del piè di pagina: privacy policy, eliminazione dell'account, contatti (oggi segnaposto).
-- La frase «provare gli effetti è gratis» vale solo quando l'app avrà la prova degli effetti fuori dalla chiamata.
+## Pubblicazione
+La radice `kiddial.com` è libera. Due strade, a scelta di Luca:
+- **GitHub Pages**: creare il repo, fare push di `main`, attivare Pages sulla radice, aggiungere un file `CNAME` con `kiddial.com` e i record DNS indicati da GitHub.
+- **VM dell'app**: copiare questa cartella sulla VM e aggiungere a Caddy un sito `kiddial.com` che la serve.
+
+## Prima di pubblicare
+- L'app non è ancora sul Play Store: i tasti portano a una scheda che non esiste (`com.kiddial`).
+- La sezione «Quanto costa» descrive i pagamenti, che nell'app non esistono ancora: pubblicare insieme a una versione che li contiene, oppure togliere quella sezione.
+- Il telefono disegnato in alto è un'illustrazione, non una cattura dell'app.

@@ -4,7 +4,9 @@ Nessun JavaScript, nessun font o script di terzi, nessun cookie: non serve un ba
 I testi devono restare coerenti con la scheda Play (repo dell'app: docs/store/) e con la tabella dei fatti (docs/brand/BRAND.md)."""
 import html, pathlib
 
-PACKAGE = "app.kiddial"  # DA CONFERMARE: applicationId definitivo
+PACKAGE = "com.kiddial"  # confermato da Luca il 19/12/2026
+SITE = "https://kiddial.com"
+LEGAL = "https://api.kiddial.com"
 def play(lang, placement):
     ref = f"utm_source%3Dlanding%26utm_medium%3D{placement}%26utm_campaign%3D{lang}"
     return f"https://play.google.com/store/apps/details?id={PACKAGE}&hl={lang}&referrer={ref}"
@@ -29,9 +31,9 @@ T = {
  problem_h="Vuole sentire papà. Non vuoi dargli una chat da grandi.",
  problem="Un bambino che chiama da solo ha bisogno di poche cose: riconoscere le facce, un tasto grande, nessuno sconosciuto dall'altra parte. Le app dei grandi chiedono un numero, mostrano pubblicità e aprono la porta a chiunque. Kiddial fa solo chiamate, e solo verso chi hai scelto tu.",
  steps_h="Come si inizia",
- steps=[("Installa sul telefono del bambino", "Scegli il suo nome e la sua faccia, crea il tuo PIN."), ("Invita una persona", "Crei un codice a 6 cifre o un QR: vale 24 ore e una volta sola."), ("Approva", "Chi riceve il codice lo inserisce, tu dici sì. La sua faccia compare sullo schermo del bambino.")],
+ steps=[("Installa sul telefono del bambino", "Scegli il suo nome e la sua faccia, crea il tuo PIN."), ("Chi chiama installa Kiddial", "Papà, mamma o i nonni lo installano sul loro telefono e ti mostrano il loro codice: 8 cifre o un QR, valido 24 ore e una volta sola."), ("Lo aggiungi tu", "Dall'area genitori inquadri il QR o scrivi le 8 cifre. La sua faccia compare sullo schermo del bambino.")],
  pill_h="Tre cose, fatte bene",
- pills=[("Solo chi decidi tu", "Ogni contatto entra con un codice e la tua approvazione. Nessuno può cercare tuo figlio: non c'è un elenco, un nome utente, un numero."), ("Lo usa da solo", "Grandi facce al posto dei nomi. La chiamata arriva a tutto schermo, anche a telefono bloccato."), ("Ride mentre chiama", "Occhiali, baffi, elmetto da pompiere, corona: in videochiamata gli effetti seguono il viso.")],
+ pills=[("Solo chi decidi tu", "Ogni contatto lo aggiungi tu, dall'area genitori protetta dal PIN. Nessuno può cercare tuo figlio: non c'è un elenco, un nome utente, un numero."), ("Lo usa da solo", "Grandi facce al posto dei nomi. La chiamata arriva a tutto schermo, anche a telefono bloccato."), ("Ride mentre chiama", "Occhiali, baffi, elmetto da pompiere, corona: in videochiamata gli effetti seguono il viso.")],
  rules_h="Decidi tu quando",
  rules=["Giorni e orari in cui si può chiamare, in entrata e in uscita.", "Video o solo voce, contatto per contatto.", "Area genitori protetta da un PIN che conosci solo tu."],
  two_h="Due case, un tasto per sentirsi",
@@ -42,9 +44,9 @@ T = {
  price="Installare Kiddial, prepararlo e provare gli effetti è gratis. Per chiamare serve una settimana attiva: <strong>1 € a settimana</strong>. Basta che la paghi uno dei due: tu, oppure chi chiama tuo figlio.",
  price_list=["Nessun abbonamento: non si rinnova da solo.", "Niente da disdire.", "4 settimane 4 €, 13 settimane 10 €, 52 settimane 35 €.", "Oppure 49 € una volta sola, per sempre."],
  faq_h="Domande frequenti",
- faq=[("Può chiamarlo uno sconosciuto?", "No. Chiama e riceve solo dai contatti che hai approvato."), ("Posso provarlo prima di pagare?", "Puoi preparare tutto e provare gli effetti sul tuo viso. Le chiamate partono con una settimana attiva."), ("Serve una SIM?", "No, basta il Wi-Fi o una connessione dati."), ("I nonni devono essere pratici?", "Devono installare l'app e scrivere sei cifre."), ("Funziona su iPhone?", "Per ora solo su Android 9 o successivo: tutti i contatti devono avere un telefono Android."), ("E di sera?", "Imposti gli orari; fuori orario la chiamata non parte e non arriva.")],
+ faq=[("Può chiamarlo uno sconosciuto?", "No. Chiama e riceve solo dai contatti che hai approvato."), ("Posso provarlo prima di pagare?", "Puoi preparare tutto e provare gli effetti sul tuo viso. Le chiamate partono con una settimana attiva."), ("Serve una SIM?", "No, basta una connessione a internet, per esempio il Wi-Fi di casa."), ("I nonni devono essere pratici?", "Devono installare l'app e mostrarti otto cifre."), ("Funziona su iPhone?", "Per ora solo su Android 9 o successivo: tutti i contatti devono avere un telefono Android."), ("E di sera?", "Imposti gli orari; fuori orario la chiamata non parte e non arriva.")],
  not_h="Kiddial non è una chat e non è un social: fa solo chiamate.",
- foot=[("Privacy", "#privacy-da-pubblicare"), ("Elimina l'account", "#cancellazione-da-pubblicare"), ("Contatti", "#contatti-da-fornire")],
+ foot=[("Privacy", LEGAL + "/privacy.html"), ("Termini", LEGAL + "/termini.html"), ("Elimina l'account", LEGAL + "/elimina-account.html"), ("info@kiddial.com", "mailto:info@kiddial.com")], url=SITE + "/", alt_url=SITE + "/en/", og="assets/feature-it.png",
 ),
 "en": dict(
  lang="en", other=("../", "Italiano"), css="../style.css", icon="../assets/icona.png",
@@ -57,9 +59,9 @@ T = {
  problem_h="They want to call Dad. You don't want them on a grown-up messenger.",
  problem="A child calling on their own needs very little: faces they recognise, one big button, and no strangers on the other end. Grown-up apps ask for a number or an account, show ads and let anyone in. Kiddial only makes calls, and only to people you picked.",
  steps_h="Get started",
- steps=[("Install on your child's phone", "Pick their name and face, set your PIN."), ("Invite someone", "Create a 6-digit code or QR. It works once and expires after 24 hours."), ("Approve", "They type the code, you say yes. Their face appears on your child's screen.")],
+ steps=[("Install on your child's phone", "Pick their name and face, set your PIN."), ("The caller installs Kiddial", "Dad, Mum or the grandparents install it on their phone and show you their code: 8 digits or a QR. It works once and expires after 24 hours."), ("You add them", "In the parents' area, scan the QR or type the 8 digits. Their face appears on your child's screen.")],
  pill_h="Three things, done well",
- pills=[("Only people you approve", "Every contact joins with a code and your approval. Nobody can look your child up: no directory, no username, no number."), ("Made for small hands", "Big faces instead of names. Calls ring full screen, even when the phone is locked."), ("Funny faces", "Glasses, moustache, firefighter helmet, crown: on video calls the effects follow your child's face.")],
+ pills=[("Only people you approve", "You add every contact yourself, in the parents' area behind your PIN. Nobody can look your child up: no directory, no username, no number."), ("Made for small hands", "Big faces instead of names. Calls ring full screen, even when the phone is locked."), ("Funny faces", "Glasses, moustache, firefighter helmet, crown: on video calls the effects follow your child's face.")],
  rules_h="Your rules",
  rules=["Days and hours when calls are allowed, both ways.", "Video or voice only, contact by contact.", "A parents' area behind a PIN only you know."],
  two_h="Two homes, one tap",
@@ -70,9 +72,9 @@ T = {
  price="Installing Kiddial, setting it up and trying the face effects is free. Calling needs an active week: <strong>$1 a week</strong>. Only one of the two has to pay: you, or the person calling your child.",
  price_list=["No subscription: it never renews by itself.", "Nothing to cancel.", "4 weeks $4, 13 weeks $10, 52 weeks $35.", "Or $49 once, forever."],
  faq_h="Questions",
- faq=[("Can a stranger call my child?", "No. Calls go only to and from contacts you approved."), ("Can I try it before paying?", "You can set everything up and try the face effects on your own face. Calls start with an active week."), ("Does it need a SIM card?", "No. Wi-Fi or mobile data is enough."), ("Do grandparents need to be good with phones?", "They install the app and type six digits."), ("Does it work on iPhone?", "Not yet. Android 9 or later only, for every contact."), ("What about bedtime?", "Set the hours. Outside them, calls don't go out and don't come in.")],
+ faq=[("Can a stranger call my child?", "No. Calls go only to and from contacts you approved."), ("Can I try it before paying?", "You can set everything up and try the face effects on your own face. Calls start with an active week."), ("Does it need a SIM card?", "No. An internet connection is enough, such as your home Wi-Fi."), ("Do grandparents need to be good with phones?", "They install the app and show you eight digits."), ("Does it work on iPhone?", "Not yet. Android 9 or later only, for every contact."), ("What about bedtime?", "Set the hours. Outside them, calls don't go out and don't come in.")],
  not_h="Kiddial is not a chat and not a social network: it only makes calls.",
- foot=[("Privacy", "#privacy-to-publish"), ("Delete account", "#deletion-to-publish"), ("Contact", "#contact-to-provide")],
+ foot=[("Privacy", LEGAL + "/privacy-en.html"), ("Terms", LEGAL + "/terms-en.html"), ("Delete account", LEGAL + "/delete-account-en.html"), ("info@kiddial.com", "mailto:info@kiddial.com")], url=SITE + "/en/", alt_url=SITE + "/", og="assets/feature-en.png",
 ),
 }
 
@@ -91,6 +93,15 @@ def page(t):
 <title>{e(t["title"])}</title>
 <meta name="description" content="{e(t["desc"])}">
 <link rel="icon" href="{t["icon"]}">
+<link rel="canonical" href="{t["url"]}">
+<link rel="alternate" hreflang="{t["lang"]}" href="{t["url"]}">
+<link rel="alternate" hreflang="{"en" if t["lang"] == "it" else "it"}" href="{t["alt_url"]}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{e(t["title"])}">
+<meta property="og:description" content="{e(t["desc"])}">
+<meta property="og:url" content="{t["url"]}">
+<meta property="og:image" content="{SITE}/{t["og"]}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{t["css"]}">
 </head>
 <body>
