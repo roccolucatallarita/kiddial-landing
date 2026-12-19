@@ -9,7 +9,7 @@ Sito statico: `index.html` (italiano), `en/index.html` (inglese), `style.css`, `
 
 ## Pubblicazione
 La radice `kiddial.com` è libera. Due strade, a scelta di Luca:
-- **GitHub Pages**: creare il repo, fare push di `main`, attivare Pages sulla radice, aggiungere un file `CNAME` con `kiddial.com` e i record DNS indicati da GitHub.
+- **GitHub Pages** (scelta di Luca): `CNAME` (`kiddial.com`) e `.nojekyll` sono già nel repo. Restano: creare il repo su GitHub e fare push di `main`, attivare Pages (Settings → Pages → ramo `main`, cartella `/`), record DNS di `kiddial.com` verso GitHub, poi «Enforce HTTPS».
 - **VM dell'app**: copiare questa cartella sulla VM e aggiungere a Caddy un sito `kiddial.com` che la serve.
 
 ## Prima di pubblicare
