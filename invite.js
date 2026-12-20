@@ -5,10 +5,15 @@
 (function () {
   'use strict';
   var all = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
-  var lang = /^it\b/i.test(navigator.language || '') ? 'it' : 'en';
+  // La prima lingua preferita tra quelle presenti nella pagina; altrimenti inglese.
+  var texts = {};
+  all('[data-lang]').forEach(function (e) { texts[e.dataset.lang] = e; });
+  var lang = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''])
+    .map(function (l) { return String(l).slice(0, 2).toLowerCase(); })
+    .filter(function (l) { return Object.prototype.hasOwnProperty.call(texts, l); })[0] || 'en';
   document.documentElement.lang = lang;
-  if (lang === 'en') document.title = 'Kiddial invite';
-  all('[data-lang]').forEach(function (e) { e.hidden = e.dataset.lang !== lang; });
+  document.title = texts[lang].dataset.title;
+  Object.keys(texts).forEach(function (l) { texts[l].hidden = l !== lang; });
 
   var values = new URLSearchParams(location.search).getAll('c');
   if (values.length !== 1 || !/^[0-9]{8}$/.test(values[0])) return;

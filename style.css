@@ -12,7 +12,9 @@ section{padding:48px 20px;max-width:1040px;margin:0 auto}
 .top{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;max-width:1040px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem;color:var(--cocoa);text-decoration:none}
 .brand img{border-radius:10px}
-.lang{color:var(--cocoa2)}
+.langs{display:flex;flex-wrap:wrap;justify-content:flex-end}
+.lang{color:var(--cocoa2);padding:10px 6px;text-decoration:none}
+.lang[aria-current]{font-weight:700;text-decoration:underline}
 .hero{display:grid;gap:28px;padding-top:16px;align-items:center}
 .sub{font-size:1.15rem;color:var(--cocoa2)}
 .cta{display:inline-block;background:var(--green);color:#fff;font-weight:800;font-size:1.15rem;text-decoration:none;padding:16px 28px;border-radius:999px;min-height:56px}

@@ -1,6 +1,6 @@
 # Kiddial — landing (kiddial.com)
 
-Sito statico: `index.html` (italiano), `en/index.html` (inglese), `style.css`, `assets/`, `robots.txt`, `sitemap.xml`. Nessun JavaScript (tranne `invite.js`, vedi sotto), nessun font o script di terzi, nessun cookie: non serve un banner di consenso.
+Sito statico: `index.html` (italiano), una cartella per `en`, `es`, `pt` (Portogallo), `fr`, `de`, `style.css`, `assets/`, `robots.txt`, `sitemap.xml`. Nessun JavaScript (tranne `invite.js`, vedi sotto), nessun font o script di terzi, nessun cookie: non serve un banner di consenso.
 
 - I testi stanno in `genera.py`; dopo una modifica: `python3 genera.py`. Non modificare a mano gli HTML.
 - I testi devono restare coerenti con la scheda Play e con la tabella dei fatti nel repo dell'app (`docs/store/`, `docs/brand/BRAND.md`).
