@@ -101,7 +101,7 @@ T = {
  faq_h="Preguntas frecuentes",
  faq=[("¿Puede llamarle un desconocido?", "No. Solo llama y recibe llamadas de los contactos que has aprobado."), ("¿Puedo probarla antes de pagar?", "Puedes prepararlo todo y probar los efectos en tu cara. Las llamadas empiezan con una semana activa."), ("¿Hace falta una SIM?", "No, basta con una conexión a internet, por ejemplo el wifi de casa."), ("¿Los abuelos tienen que entender de móviles?", "Solo tienen que instalar la app y enseñarte ocho cifras."), ("¿Funciona en iPhone?", "Por ahora solo en Android 9 o posterior: todos los contactos deben tener un teléfono Android."), ("¿Y por la noche?", "Tú pones el horario; fuera de él, las llamadas no salen ni entran.")],
  not_h="Kiddial no es un chat ni una red social: solo hace llamadas.",
- legal=("Privacidad (en inglés)", "Términos (en inglés)", "Eliminar la cuenta (en inglés)"),
+ legal=("Privacidad", "Términos", "Eliminar la cuenta"),
 ),
 "pt": dict(
  title="Kiddial: as primeiras videochamadas do seu filho, só com quem aprovar",
@@ -128,7 +128,7 @@ T = {
  faq_h="Perguntas frequentes",
  faq=[("Um desconhecido pode ligar-lhe?", "Não. Só liga e recebe chamadas dos contactos que aprovou."), ("Posso experimentar antes de pagar?", "Pode preparar tudo e experimentar os efeitos no seu rosto. As chamadas começam com uma semana ativa."), ("É preciso um cartão SIM?", "Não, basta uma ligação à internet, por exemplo o Wi-Fi de casa."), ("Os avós têm de perceber de telemóveis?", "Só têm de instalar a app e mostrar-lhe oito algarismos."), ("Funciona no iPhone?", "Por enquanto só no Android 9 ou posterior: todos os contactos têm de ter um telemóvel Android."), ("E à noite?", "Define o horário; fora dele, as chamadas não saem nem entram.")],
  not_h="O Kiddial não é um chat nem uma rede social: só faz chamadas.",
- legal=("Privacidade (em inglês)", "Termos (em inglês)", "Eliminar a conta (em inglês)"),
+ legal=("Privacidade", "Termos", "Eliminar a conta"),
 ),
 "fr": dict(
  title="Kiddial : les premiers appels vidéo de votre enfant, avec les personnes que vous approuvez",
@@ -155,7 +155,7 @@ T = {
  faq_h="Questions fréquentes",
  faq=[("Un inconnu peut-il l’appeler ?", "Non. Les appels ne passent qu’avec les contacts que vous avez approuvés."), ("Puis-je essayer avant de payer ?", "Vous pouvez tout préparer et essayer les effets sur votre visage. Les appels démarrent avec une semaine active."), ("Faut-il une carte SIM ?", "Non, une connexion internet suffit, par exemple le Wi-Fi de la maison."), ("Les grands-parents doivent-ils s’y connaître ?", "Il leur suffit d’installer l’appli et de vous montrer huit chiffres."), ("Ça marche sur iPhone ?", "Pour l’instant, uniquement sur Android 9 ou version ultérieure : tous les contacts doivent avoir un téléphone Android."), ("Et le soir ?", "Vous fixez les horaires ; en dehors, les appels ne partent pas et n’arrivent pas.")],
  not_h="Kiddial n’est ni une messagerie ni un réseau social : il ne fait que des appels.",
- legal=("Confidentialité (en anglais)", "Conditions (en anglais)", "Supprimer le compte (en anglais)"),
+ legal=("Confidentialité", "Conditions", "Supprimer le compte"),
 ),
 "de": dict(
  title="Kiddial: die ersten Videoanrufe deines Kindes, nur mit Menschen, die du erlaubst",
@@ -182,15 +182,15 @@ T = {
  faq_h="Häufige Fragen",
  faq=[("Können Fremde mein Kind anrufen?", "Nein. Anrufe gehen nur an Kontakte und kommen nur von Kontakten, die du erlaubt hast."), ("Kann ich es vor dem Bezahlen testen?", "Du kannst alles einrichten und die Effekte an deinem Gesicht ausprobieren. Anrufe starten mit einer aktiven Woche."), ("Braucht es eine SIM-Karte?", "Nein, eine Internetverbindung reicht, zum Beispiel das WLAN zu Hause."), ("Müssen sich die Großeltern auskennen?", "Sie installieren die App und zeigen dir acht Ziffern."), ("Läuft es auf dem iPhone?", "Noch nicht. Nur ab Android 9: Alle Kontakte brauchen ein Android-Handy."), ("Und abends?", "Du legst die Zeiten fest. Außerhalb davon gehen keine Anrufe raus und es kommen keine an.")],
  not_h="Kiddial ist kein Chat und kein soziales Netzwerk: Es kann nur anrufen.",
- legal=("Datenschutz (auf Englisch)", "Nutzungsbedingungen (auf Englisch)", "Konto löschen (auf Englisch)"),
+ legal=("Datenschutz", "Nutzungsbedingungen", "Konto löschen"),
 ),
 }
-# Lingue aggiunte: le pagine legali esistono solo in italiano e inglese, quindi rimandano a quelle in inglese.
+# Lingue aggiunte: campi uguali per tutte.
 NAMES = {"it": "Italiano", "en": "English", "es": "Español", "pt": "Português", "fr": "Français", "de": "Deutsch"}
 for k, v in T.items():
     if "legal" in v:
         v.update(lang=k, css="../style.css", icon="../assets/icona.png", url=f"{SITE}/{k}/", og="assets/feature-en.png",
-                 foot=list(zip(v["legal"], (LEGAL + "/privacy-en.html", LEGAL + "/terms-en.html", LEGAL + "/delete-account-en.html"))) + [("info@kiddial.com", "mailto:info@kiddial.com")])
+                 foot=list(zip(v["legal"], (f"{LEGAL}/{p}-{k}.html" for p in ("privacy", "terms", "delete-account")))) + [("info@kiddial.com", "mailto:info@kiddial.com")])
 
 def cta(t, placement, cls="cta"):
     return f'<a class="{cls}" href="{play(t["lang"], placement)}" data-placement="{placement}">{t["cta"]}</a>'
