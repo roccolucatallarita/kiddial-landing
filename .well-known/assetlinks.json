@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.kiddial",
+      "sha256_cert_fingerprints": [
+        "43:6A:16:15:62:A3:83:3C:05:BF:5B:01:A3:B2:45:79:1B:8F:30:48:5C:B6:95:F7:B7:68:B4:DE:ED:AC:AF:F8"
+      ]
+    }
+  }
+]
