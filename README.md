@@ -1,4 +1,4 @@
-# Kiddial — landing (kiddial.com)
+# KidDial — landing (kiddial.com)
 
 Sito statico: `index.html` (italiano), una cartella per `en`, `es`, `pt` (Portogallo), `fr`, `de`, `style.css`, `assets/`, `robots.txt`, `sitemap.xml`. Nessun JavaScript (tranne `invite.js`, vedi sotto), nessun font o script di terzi, nessun cookie: non serve un banner di consenso.
 

@@ -1,5 +1,5 @@
 // Pagina d'invito: https://kiddial.com/invite?c=NNNNNNNN
-// Con l'app installata e il dominio verificato Android apre direttamente Kiddial e questa pagina non si vede.
+// Con l'app installata e il dominio verificato Android apre direttamente KidDial e questa pagina non si vede.
 // Altrimenti il tasto apre l'app se c'è, o Google Play con il codice nel parametro `referrer`,
 // che l'app legge al primo avvio. Nessun dato viene salvato o inviato da questo script.
 (function () {
